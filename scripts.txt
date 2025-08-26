@@ -1,19 +1,19 @@
 # === Ayarlar ===
-$Folder    = 'C:\diver'
+$Folder    = 'C:\driver'
 $ScriptDir = 'C:\scripts'
-$Script    = Join-Path $ScriptDir 'run-diver.ps1'
-$TaskName  = 'Load-C-Diver-OnStartup'
+$Script    = Join-Path $ScriptDir 'run-driver.ps1'
+$TaskName  = 'Load-C-driver-OnStartup'
 
 # Klasörleri hazırla
 New-Item -ItemType Directory -Path $ScriptDir -Force | Out-Null
 
 # Çalışma betiğini yaz
 @'
-# C:\scripts\run-diver.ps1
+# C:\scripts\run-driver.ps1
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Continue'
-$Folder = "C:\diver"
-$Log    = "C:\scripts\run-diver.log"
+$Folder = "C:\driver"
+$Log    = "C:\scripts\run-driver.log"
 
 "`n==== $(Get-Date -Format s) - Startup run ====" | Out-File -FilePath $Log -Append
 
@@ -71,4 +71,4 @@ Register-ScheduledTask -TaskName $TaskName -Action $Action -Trigger $Trigger -Pr
 
 Write-Host "Hazır! Betik: $Script"
 Write-Host "Görev oluşturuldu: $TaskName (Startup, SYSTEM)."
-Write-Host "Log dosyası: C:\scripts\run-diver.log"
+Write-Host "Log dosyası: C:\scripts\run-driver.log"
